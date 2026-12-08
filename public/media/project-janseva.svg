@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="740" viewBox="0 0 1280 740">
+  <rect width="1280" height="740" fill="#e9e5d7"/>
+  <circle cx="992" cy="135" r="150" fill="none" stroke="#233e9c" stroke-opacity=".27" stroke-width="2"/>
+  <circle cx="992" cy="135" r="108" fill="none" stroke="#233e9c" stroke-opacity=".27" stroke-width="2"/>
+  <text x="102" y="133" fill="#233e9c" font-family="monospace" font-size="25" letter-spacing="4">PUBLIC SERVICE BOOKING</text>
+  <text x="96" y="252" fill="#161e32" font-family="Arial,sans-serif" font-size="132" font-weight="700" letter-spacing="-8">JanSeva</text>
+  <g font-family="Arial,sans-serif" font-size="34" font-weight="bold">
+    <path d="M103 346h326v222H103z" fill="#f8f6ed" stroke="#233e9c" stroke-width="2"/>
+    <path d="M477 346h326v222H477z" fill="#efd37c" stroke="#233e9c" stroke-width="2"/>
+    <path d="M851 346h326v222H851z" fill="#233e9c"/>
+    <g fill="#233e9c"><text x="136" y="407">01</text><text x="510" y="407">02</text><text x="136" y="499">Choose a service</text><text x="510" y="499">Book a time</text></g>
+    <g fill="#f3f0e5"><text x="884" y="407">03</text><text x="884" y="499">Join the queue</text></g>
+  </g>
+  <path d="M104 648h1072" stroke="#233e9c"/>
+</svg>

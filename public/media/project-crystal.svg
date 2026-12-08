@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="740" viewBox="0 0 1280 740">
+  <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#f3f0e5" stroke-opacity=".15"/></pattern></defs>
+  <rect width="1280" height="740" fill="#233e9c"/><path d="M0 0H1280V740H0z" fill="url(#grid)"/>
+  <rect x="63" y="61" width="1154" height="618" fill="none" stroke="#b3c0ef"/>
+  <text x="106" y="130" fill="#efd37c" font-family="monospace" font-size="25" letter-spacing="4">VOICE QUESTION ANSWERING</text>
+  <text x="100" y="238" fill="#f3f0e5" font-family="Arial,sans-serif" font-size="120" font-weight="700" letter-spacing="-7">Crystal-Agent</text>
+  <path d="M110 426h35l12-32 15 62 24-103 24 147 24-109 21 63 15-27h57" fill="none" stroke="#efd37c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M350 426h108m-10-11 11 11-11 11m340-11h116m-10-11 11 11-11 11" fill="none" stroke="#bccaf3" stroke-width="3"/>
+  <g font-family="monospace" font-size="25" fill="#f3f0e5">
+    <rect x="482" y="353" width="292" height="146" rx="3" fill="#192d78" stroke="#bccaf3"/>
+    <text x="513" y="405">Keyword search</text><text x="513" y="460">FAISS retrieval</text>
+    <rect x="934" y="353" width="215" height="146" rx="3" fill="#efd37c"/>
+    <text x="963" y="411" fill="#16213a">Answer with</text><text x="963" y="456" fill="#16213a">evidence</text>
+    <text x="109" y="591" fill="#bccaf3" font-size="22">ENGLISH  /  HINDI  /  KANNADA  /  MARATHI</text>
+  </g>
+</svg>

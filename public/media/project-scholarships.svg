@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="740" viewBox="0 0 1280 740">
+  <rect width="1280" height="740" fill="#efd37c"/>
+  <path d="M62 68H1218M62 670H1218" fill="none" stroke="#233e9c" stroke-width="2"/>
+  <text x="105" y="139" fill="#233e9c" font-family="monospace" font-size="26" letter-spacing="5">GEMINI AGENT WORKFLOW</text>
+  <text x="100" y="231" fill="#161e32" font-family="Arial,sans-serif" font-size="87" font-weight="700" letter-spacing="-4">AI Scholarship Agent</text>
+  <path d="M434 433h139m0 0v-100m0 100v102m0-202h146m-146 102h146m-146 100h146" fill="none" stroke="#233e9c" stroke-width="3"/>
+  <circle cx="573" cy="433" r="8" fill="#233e9c"/>
+  <rect x="122" y="354" width="310" height="153" fill="#233e9c" rx="6"/>
+  <text x="156" y="446" fill="#f3f0e5" font-family="Arial,sans-serif" font-size="39" font-weight="bold">Student profile</text>
+  <g font-family="monospace" font-size="26" fill="#233e9c">
+    <rect x="719" y="294" width="394" height="72" rx="5" fill="#f3f0e5" stroke="#233e9c"/><text x="753" y="340">01   Find scholarships</text>
+    <rect x="719" y="396" width="394" height="72" rx="5" fill="#f3f0e5" stroke="#233e9c"/><text x="753" y="442">02   Check eligibility</text>
+    <rect x="719" y="498" width="394" height="72" rx="5" fill="#f3f0e5" stroke="#233e9c"/><text x="753" y="544">03   Essays &amp; deadlines</text>
+  </g>
+</svg>
