@@ -1,0 +1,42 @@
+urlset {
+  display: block;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(1.25rem, 5vw, 4rem) max(5vw, calc((100vw - 58rem) / 2));
+  background: #f3f0e5;
+  color: #161e32;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color-scheme: light;
+}
+
+urlset::before {
+  display: block;
+  margin-bottom: .35em;
+  color: #233e9c;
+  content: "Sitemap";
+  font-size: clamp(2.75rem, 8vw, 5rem);
+  font-weight: 650;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+
+url {
+  display: block;
+  padding-block: .75em;
+  border-top: 1px solid #c6c5bd;
+}
+
+url:last-child {
+  border-bottom: 1px solid #c6c5bd;
+}
+
+loc {
+  display: block;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, monospace;
+}
+
+/* Mobile browsers can use a wider default layout viewport for XML documents. */
+@media (pointer: coarse) and (max-device-width: 480px) {
+  urlset { font-size: max(1rem, 4.2vw); }
+}
