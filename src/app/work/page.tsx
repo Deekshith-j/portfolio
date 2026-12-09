@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/work", title: "AI, Full-Stack & IoT Projects",
-  description: "Explore Deekshith J’s project case studies, including Crystal-Agent, a water quality monitor, an AI scholarship agent, and the JanSeva platform.",
+  description: "Explore Deekshith J’s projects, including Docto’s AI voice receptionist, Crystal-Agent’s multilingual search, and an IoT water quality monitor.",
 });
 
 export default function WorkPage() {

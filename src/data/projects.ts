@@ -19,6 +19,21 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Docto Voice Agent", slug: "docto-voice-agent", year: 2026,
+    role: "Full-stack development", category: "Applied AI",
+    tags: ["Retell AI", "Next.js", "TypeScript", "PostgreSQL", "Google Calendar"],
+    summary: "An AI voice receptionist for booking, rescheduling, and canceling clinic appointments by phone or browser.",
+    problem: "Routine scheduling calls require staff to check availability and update records while the caller waits. Concurrent bookings can also claim the same slot.",
+    built: "I connected a Retell AI voice agent to Next.js scheduling tools. PostgreSQL prevents overlapping appointments, and failed Google Calendar updates are queued for retry.",
+    outcome: "The demo shows how callers can check availability and manage appointments in one conversation using synthetic clinic records.",
+    image: "/media/docto-dashboard.webp", imageAlt: "Docto live-call dashboard with a web call button, transcript, and agent actions panel",
+    links: [
+      { label: "Live demo", url: "https://docto-agent.vercel.app" },
+      { label: "GitHub repository", url: "https://github.com/Deekshith-j/Hello-Doc-voice-agent" },
+    ],
+    featured: true,
+  },
+  {
     title: "Crystal-Agent", slug: "crystal-agent", year: 2026,
     role: "Personal project", category: "Applied AI",
     tags: ["Python", "FAISS", "Next.js", "Docker"],
