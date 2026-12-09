@@ -12,11 +12,15 @@ export const site = {
   bio: "I’m a B.Tech Artificial Intelligence and Data Science student at Sanjay Ghodawat University. I build full-stack and AI applications, from multilingual retrieval tools to real-time IoT dashboards.",
   recognition: [
     {
-      title: "OpenAI × NxtWave Buildathon",
-      level: "National-level participant",
+      title: "OpenAI Academy × NxtWave Regional Buildathon",
+      level: "Regional participant · Maharashtra",
       detail: "Built an AI-driven solution with a team under time constraints.",
     },
   ],
 };
 
-export const siteUrl = new URL(process.env.SITE_URL ?? "http://localhost:3137");
+const productionUrl = "https://deekshithj.vercel.app";
+const configuredUrl = new URL(process.env.SITE_URL || productionUrl);
+export const siteUrl = ["localhost", "127.0.0.1", "[::1]"].includes(configuredUrl.hostname)
+  ? new URL(productionUrl)
+  : new URL(configuredUrl.origin);

@@ -7,6 +7,8 @@ import { ProjectMedia } from "@/components/sections/project-media";
 import { NextProject } from "@/components/sections/next-project";
 import { Reveal } from "@/components/motion/primitives";
 import { getProject, projects } from "@/data/projects";
+import { JsonLd } from "@/components/seo/json-ld";
+import { canonical, pageMetadata, personId } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,11 +19,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) notFound();
-  return {
-    title: project.title, description: project.summary,
-    alternates: { canonical: `/work/${project.slug}` },
-    openGraph: { title: project.title, description: project.summary, images: [{ url: project.image, alt: project.imageAlt }] },
-  };
+  const path = `/work/${project.slug}`;
+  return pageMetadata({ path, title: project.title, description: project.summary, image: `${path}/opengraph-image` });
 }
 
 export default async function CaseStudy({ params }: Props) {
@@ -30,8 +29,18 @@ export default async function CaseStudy({ params }: Props) {
   const index = projects.indexOf(project);
   const next = projects[(index + 1) % projects.length];
   const sections = [["Problem", project.problem], ["Built", project.built], ["Outcome", project.outcome]];
+  const url = canonical(`/work/${project.slug}`);
 
   return <>
+    <JsonLd data={{ "@graph": [
+      { "@type": "CreativeWork", "@id": `${url}#project`, url, name: project.title, description: project.summary,
+        image: canonical(`/work/${project.slug}/opengraph-image`), author: { "@id": personId } },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: canonical("/") },
+        { "@type": "ListItem", position: 2, name: "Work", item: canonical("/work") },
+        { "@type": "ListItem", position: 3, name: project.title, item: url },
+      ] },
+    ] }} />
     <article className="wrap inner-page case-study">
       <Link href="/work" className="back-link mono"><ArrowLeft size={15} /> All work</Link>
       <h1>{project.title}</h1><p className="page-dek">{project.summary}</p>

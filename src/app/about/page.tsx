@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowDownToLine } from "lucide-react";
 import { site } from "@/data/site";
@@ -8,11 +7,15 @@ import { TimelineLog } from "@/components/sections/timeline-log";
 import { ContactLinks } from "@/components/sections/contact-links";
 import { Footer } from "@/components/sections/footer";
 import { SkillsMarquee } from "@/components/sections/skills-marquee";
+import { JsonLd } from "@/components/seo/json-ld";
+import { canonical, pageMetadata, person, websiteId } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "About", description: site.bio, alternates: { canonical: "/about" } };
+const description = "Learn about Deekshith J’s AI and data science studies at Sanjay Ghodawat University, software development experience, technical skills, and résumé.";
+export const metadata = pageMetadata({ path: "/about", title: "About, Education & Experience", description, type: "profile" });
 
 export default function AboutPage() {
   return <>
+    <JsonLd data={{ "@type": "ProfilePage", url: canonical("/about"), name: `About ${site.name}`, description, isPartOf: { "@id": websiteId }, mainEntity: person }} />
     <section className="wrap inner-page about-heading student-about-page">
       <div className="about-copy">
         <h1>Hi, I’m Deekshith<span className="accent">.</span></h1>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Shell } from "@/components/motion/shell";
-import { site, siteUrl } from "@/data/site";
+import { siteUrl } from "@/data/site";
+import { isPreview, siteDescription, siteTitle } from "@/lib/seo";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./student.css";
@@ -13,10 +14,10 @@ const mono = localFont({ src: "../../public/fonts/jetbrains-mono.woff2", variabl
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: { default: `${site.name} | Student Developer Portfolio`, template: `%s | ${site.name}` },
-  description: site.bio,
-  alternates: { canonical: '/' },
-  openGraph: { title: `${site.name} | Portfolio`, description: site.bio, type: "website" },
+  title: siteTitle,
+  description: siteDescription,
+  robots: isPreview ? { index: false, follow: true } : undefined,
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

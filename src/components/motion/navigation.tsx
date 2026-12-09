@@ -22,6 +22,7 @@ const destinations = [
   { id: "connect", label: "Connect" },
   { id: "resume", label: "Résumé" },
 ];
+const pageSections: Record<string, string> = { "/about": "about-me", "/certificates": "certificates" };
 
 const indexItems = {
   closed: {},
@@ -70,7 +71,7 @@ export function Navigation() {
   const reduced = useReducedPreference();
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, spring);
-  const current = home ? section : path.startsWith("/work") ? "work" : path === "/about" ? "about-me" : undefined;
+  const current = home ? section : path.startsWith("/work") ? "work" : pageSections[path];
 
   const followSection = useCallback(() => {
     if (!home) return;

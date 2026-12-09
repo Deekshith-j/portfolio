@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
 import { Footer } from "@/components/sections/footer";
 import { WorkIndex } from "@/components/sections/work-index";
 import { projects } from "@/data/projects";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Deekshith J’s AI, full-stack, and IoT projects.",
-  alternates: { canonical: "/work" },
-};
+export const metadata = pageMetadata({
+  path: "/work", title: "AI, Full-Stack & IoT Projects",
+  description: "Explore Deekshith J’s project case studies, including Crystal-Agent, a water quality monitor, an AI scholarship agent, and the JanSeva platform.",
+});
 
 export default function WorkPage() {
   return <><div className="wrap inner-page">
