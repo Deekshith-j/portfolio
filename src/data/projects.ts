@@ -27,10 +27,7 @@ export const projects: Project[] = [
     built: "I connected a Retell AI voice agent to Next.js scheduling tools. PostgreSQL prevents overlapping appointments, and failed Google Calendar updates are queued for retry.",
     outcome: "The demo shows how callers can check availability and manage appointments in one conversation using synthetic clinic records.",
     image: "/media/docto-dashboard.webp", imageAlt: "Docto live-call dashboard with a web call button, transcript, and agent actions panel",
-    links: [
-      { label: "Live demo", url: "https://docto-agent.vercel.app" },
-      { label: "GitHub repository", url: "https://github.com/Deekshith-j/Hello-Doc-voice-agent" },
-    ],
+    links: [{ label: "GitHub repository", url: "https://github.com/Deekshith-j/Hello-Doc-voice-agent" }],
     featured: true,
   },
   {
@@ -45,14 +42,14 @@ export const projects: Project[] = [
     links: [{label: "GitHub repository", url: "https://github.com/Deekshith-j/crystal-rag-agent-"}], featured: true,
   },
   {
-    title: "Water Quality Monitor", slug: "water-quality-monitor", year: 2026,
+    title: "Hydrovision2.0", slug: "water-quality-monitor", year: 2026,
     role: "Team lead · Hardware, backend & database", category: "IoT",
     tags: ["Arduino", "ESP32", "Firebase", "React", "TypeScript"],
     summary: "An ESP32 monitoring system and dashboard for live water-quality readings, maps, and alerts.",
     problem: "Water conditions can change between manual checks, making it harder to notice unsafe measurements when they occur.",
     built: "I led the team’s hardware, backend, and database work. Sensors measure pH, dissolved solids, turbidity, and temperature. An ESP32 sends readings to Firebase for the React dashboard.",
     outcome: "The dashboard displays live readings and a map, with alerts when the measurements indicate unsafe water.",
-    image: "/media/hydrovision-dashboard.webp", imageAlt: "HydroVision AI water-quality dashboard with live monitoring metrics",
+    image: "/media/hydrovision-dashboard.webp", imageAlt: "Hydrovision2.0 water-quality dashboard with live monitoring metrics",
     links: [{label: "GitHub repository", url: "https://github.com/Deekshith-j/hydrovisionai"}], featured: true,
   },
   {
