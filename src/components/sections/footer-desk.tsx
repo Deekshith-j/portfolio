@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { ArrowDownToLine } from "lucide-react";
 import { m as motion, useInView, useScroll, useSpring, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useReducedPreference } from "@/components/motion/use-reduced-preference";
 import { DMark } from "@/components/ui/d-mark";
 import { site } from "@/data/site";
+import { playSound } from "@/lib/sound";
 
 const paper = {
   rest: { y: 0, rotate: -5 },
@@ -26,6 +27,10 @@ export function FooterDesk() {
   const drawing = useTransform(progress, [.04, .95], ["inset(0 100% 0 0)", "inset(0 0% 0 0)"]);
   const paperY = useTransform(progress, [.24, .88], [46, 0]);
 
+  useEffect(() => {
+    if (typing) playSound("typing");
+  }, [typing]);
+
   return <div className="footer-desk" id="resume" ref={scene}>
     <motion.span aria-hidden className="desk-binding" style={{ scaleY: reduced ? 1 : binding }} />
     <div className="wrap desk-scene">
@@ -40,6 +45,7 @@ export function FooterDesk() {
         </div>}
       </motion.div>
       <motion.a className="desk-resume" href={site.resume.href} download={site.resume.filename}
+        onClick={() => playSound("resume")}
         initial={false} animate="rest" whileHover={reduced ? undefined : "lift"} whileFocus={reduced ? undefined : "lift"} whileTap={reduced ? undefined : "press"}>
         <span className="resume-drawing" aria-hidden="true">
           <span className="resume-pocket-back" />

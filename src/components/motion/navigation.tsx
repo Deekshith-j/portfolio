@@ -24,6 +24,7 @@ const destinations = [
   { id: "resume", label: "Résumé" },
 ];
 const pageSections: Record<string, string> = { "/about": "about-me", "/certificates": "certificates" };
+const scenesWithSound = new Set(["skills", "achievements", "connect", "resume"]);
 
 const indexItems = {
   closed: {},
@@ -90,7 +91,7 @@ export function Navigation() {
     const previousChapter = activeChapter.current;
     if (chapter < 0 || chapter === previousChapter) return;
     activeChapter.current = chapter;
-    if (fromScroll && previousChapter >= 0 && chapter > 0 && (id !== "connect" || reduced)) playSound("chapter", chapter);
+    if (fromScroll && previousChapter >= 0 && chapter > 0 && (reduced || !scenesWithSound.has(id))) playSound("chapter");
   }, [home, reduced, scrollY]);
 
   useMotionValueEvent(scrollY, "change", top => {
@@ -159,7 +160,7 @@ export function Navigation() {
         {soundEnabled ? <Volume2 size={18} aria-hidden="true" /> : <VolumeX size={18} aria-hidden="true" />}
       </button>
       <button type="button" className="nav-menu-toggle mono" ref={menu} aria-expanded={open} aria-controls={open ? menuId : undefined}
-        onClick={() => { followSection(false); if (!open) playSound("index"); setOpen(!open); }}>
+        onClick={() => { followSection(false); if (!open) playSound("card"); setOpen(!open); }}>
         {open ? "Close" : "Index"}{open ? <X size={17} aria-hidden="true" /> : <Menu size={17} aria-hidden="true" />}
       </button>
       <AnimatePresence initial={false}>{open && <SectionIndex id={menuId} current={current} home={home} onFollow={closeIndex} />}</AnimatePresence>

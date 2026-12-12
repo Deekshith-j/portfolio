@@ -4,6 +4,7 @@ import { Award, Asterisk } from "lucide-react";
 import { m as motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { useReducedPreference } from "@/components/motion/use-reduced-preference";
+import { useScrollSound } from "@/components/motion/use-scroll-sound";
 import { site } from "@/data/site";
 import { timeline } from "@/data/timeline";
 
@@ -28,6 +29,7 @@ function AchievementScene() {
   const rotate = useTransform(scrollYProgress, [0, 1], [-21, -8]);
   const scale = useTransform(scrollYProgress, [0, 1], [.72, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [42, 0]);
+  useScrollSound(scrollYProgress, section, .94, "achievement", reduced);
 
   return <section className="student-section achievement-scene" id="achievements" aria-labelledby="student-achievements" ref={section}>
     <div className="wrap record-scene-layout">

@@ -3,13 +3,13 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Box, BrainCircuit, X } from "lucide-react";
-import { m as motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { m as motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useReducedPreference } from "@/components/motion/use-reduced-preference";
+import { useScrollSound } from "@/components/motion/use-scroll-sound";
 import { ease, spring } from "@/components/motion/primitives";
 import { DMark } from "@/components/ui/d-mark";
 import { studentTools } from "@/data/student-tools";
-import { playSound } from "@/lib/sound";
 import { SkillsMarquee } from "./skills-marquee";
 
 const DStudyScene = dynamic(() => import("@/components/three/d-study-scene"), { ssr: false });
@@ -96,14 +96,6 @@ function ToolFlight({ tool, index, progress }: {
       <ToolMark tool={tool} /><span>{tool.name}</span>
     </motion.div>
   </div>;
-}
-
-function useScrollSound(progress: MotionValue<number>, target: RefObject<HTMLElement | null>, at: number, cue: "toolbox" | "handshake", reduced: boolean) {
-  useMotionValueEvent(progress, "change", value => {
-    if (reduced || value < at || (progress.getPrevious() ?? value) >= at) return;
-    const bounds = target.current?.getBoundingClientRect();
-    if (bounds && bounds.bottom > 0 && bounds.top < innerHeight) playSound(cue);
-  });
 }
 
 export function SkillStack() {

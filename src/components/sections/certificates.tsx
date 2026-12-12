@@ -8,6 +8,7 @@ import { m as motion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { certificateDate, certificateImage, certificates } from "@/data/certificates";
 import { useReducedPreference } from "@/components/motion/use-reduced-preference";
+import { playSound } from "@/lib/sound";
 
 const Stack = dynamic(() => import("@/components/vendor/react-bits/Stack"));
 
@@ -41,7 +42,10 @@ export function CertificateSection() {
       <motion.div className="certificate-deck" style={{ y: reduced ? 0 : lift }}>
         <motion.div className="certificate-deck-line" aria-hidden style={{ scaleX: reduced ? 1 : unfold }} />
         <Stack cards={cards} layout="fan" spread={.84} depth={.5} frame={0} radius={4} tilt={15}
-          threshold={58} speed={.94} sendToBackOnClick onChange={setSelected} className="credential-stack" />
+          threshold={58} speed={.94} sendToBackOnClick onChange={index => {
+            if (index !== selected) playSound("card");
+            setSelected(index);
+          }} className="credential-stack" />
       </motion.div>
     </div>
   </section>;
