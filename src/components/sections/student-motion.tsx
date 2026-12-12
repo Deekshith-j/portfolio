@@ -3,12 +3,13 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { Box, BrainCircuit, X } from "lucide-react";
-import { m as motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { m as motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useReducedPreference } from "@/components/motion/use-reduced-preference";
 import { ease, spring } from "@/components/motion/primitives";
 import { DMark } from "@/components/ui/d-mark";
 import { studentTools } from "@/data/student-tools";
+import { playSound } from "@/lib/sound";
 import { SkillsMarquee } from "./skills-marquee";
 
 const DStudyScene = dynamic(() => import("@/components/three/d-study-scene"), { ssr: false });
@@ -97,12 +98,21 @@ function ToolFlight({ tool, index, progress }: {
   </div>;
 }
 
+function useScrollSound(progress: MotionValue<number>, target: RefObject<HTMLElement | null>, at: number, cue: "toolbox" | "handshake", reduced: boolean) {
+  useMotionValueEvent(progress, "change", value => {
+    if (reduced || value < at || (progress.getPrevious() ?? value) >= at) return;
+    const bounds = target.current?.getBoundingClientRect();
+    if (bounds && bounds.bottom > 0 && bounds.top < innerHeight) playSound(cue);
+  });
+}
+
 export function SkillStack() {
   const target = useRef<HTMLDivElement>(null);
   const reduced = useReducedPreference();
   const { scrollYProgress } = useScroll({ target, offset: ["start 12%", "end end"] });
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 32 });
   const finished = useMotionValue(1);
+  useScrollSound(progress, target, .84, "toolbox", reduced);
   return <section className="student-skills" id="skills" aria-labelledby="student-skills">
     <div className="stack-scroll" ref={target}>
       <div className="stack-pin wrap">
@@ -132,6 +142,7 @@ export function Handshake({ children }: { children: ReactNode }) {
   const separate = useTransform(joined, value => 1 - value);
   const ctaY = useTransform(progress, [.67, .96], [22, 0]);
   const ctaOpacity = useTransform(progress, [.69, .96], [0, 1]);
+  useScrollSound(progress, target, .66, "handshake", reduced);
   return <div className="handshake-scene" ref={target}>
     <div className="handshake-stage" role="img" aria-label="Two pencil-drawn hands come together for a handshake">
       {!reduced && <div aria-hidden="true">

@@ -22,7 +22,9 @@ html { scroll-padding-top: 72px }
 .brand-mark svg { width: 100%; height: auto; }
 .brand-title { font-size: .8rem; white-space: nowrap; }
 .nav-progress { position: absolute; inset: auto 0 -1px; height: 2px; transform-origin: left; background: var(--blue); pointer-events: none; }
-.nav-access { position: relative; justify-content: flex-end; }
+.nav-access { position: relative; justify-content: flex-end; gap: .4rem; }
+.nav-sound-toggle { display: grid; width: 44px; height: 44px; place-items: center; color: var(--blue); background: var(--paper); border: 1px solid var(--blue); pointer-events: auto; }
+.nav-sound-toggle:hover, .nav-sound-toggle[aria-pressed="true"] { background: var(--blue); color: var(--paper); }
 .nav-menu-toggle { display: inline-flex; align-items: center; justify-content: space-between; gap: .6rem; min-width: 96px; min-height: 44px; padding-inline: .68rem; color: var(--blue); background: var(--paper); border: 1px solid var(--blue); font-weight: 620; pointer-events: auto; }
 .site-header[data-tucked="true"] .nav-menu-toggle { box-shadow: 3px 3px 0 var(--blue); }
 .nav-menu-toggle:hover, .nav-menu-toggle[aria-expanded="true"] { background: var(--blue); color: var(--paper); }
