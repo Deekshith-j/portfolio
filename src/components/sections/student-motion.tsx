@@ -6,7 +6,6 @@ import { Box, BrainCircuit, X } from "lucide-react";
 import { m as motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useReducedPreference } from "@/components/motion/use-reduced-preference";
-import { useScrollSound } from "@/components/motion/use-scroll-sound";
 import { ease, spring } from "@/components/motion/primitives";
 import { DMark } from "@/components/ui/d-mark";
 import { studentTools } from "@/data/student-tools";
@@ -104,7 +103,6 @@ export function SkillStack() {
   const { scrollYProgress } = useScroll({ target, offset: ["start 12%", "end end"] });
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 32 });
   const finished = useMotionValue(1);
-  useScrollSound(progress, target, .84, "toolbox", reduced);
   return <section className="student-skills" id="skills" aria-labelledby="student-skills">
     <div className="stack-scroll" ref={target}>
       <div className="stack-pin wrap">
@@ -134,7 +132,6 @@ export function Handshake({ children }: { children: ReactNode }) {
   const separate = useTransform(joined, value => 1 - value);
   const ctaY = useTransform(progress, [.67, .96], [22, 0]);
   const ctaOpacity = useTransform(progress, [.69, .96], [0, 1]);
-  useScrollSound(progress, target, .66, "handshake", reduced);
   return <div className="handshake-scene" ref={target}>
     <div className="handshake-stage" role="img" aria-label="Two pencil-drawn hands come together for a handshake">
       {!reduced && <div aria-hidden="true">

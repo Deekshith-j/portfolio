@@ -8,7 +8,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Project } from "@/data/projects";
 import { ease } from "@/components/motion/primitives";
 import { useReducedPreference } from "@/components/motion/use-reduced-preference";
-import { playSound } from "@/lib/sound";
 
 function ProjectEntry({ project, index, active, select }: {
   project: Project; index: number; active: boolean; select: (index: number) => void;
@@ -58,10 +57,7 @@ export function FeaturedSequence({ projects }: { projects: Project[] }) {
     if (!rail || innerWidth > 820) return;
     const start = (rail.firstElementChild as HTMLElement).offsetLeft;
     const visible = Array.from(rail.children).findLastIndex(item => (item as HTMLElement).offsetLeft - start <= rail.scrollLeft + rail.clientWidth * .35);
-    if (visible >= 0 && visible !== active) {
-      select(visible);
-      playSound("card");
-    }
+    if (visible >= 0) select(visible);
   }
 
   function showProject(index: number) {
