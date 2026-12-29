@@ -1,12 +1,11 @@
-import { ArrowUpRight } from "lucide-react";
 import { site } from "@/data/site";
 import snapshot from "@/data/github-activity.snapshot.json";
 import { getContributions } from "@/lib/github";
-import { ActivityGrid } from "./activity-grid";
+import { ActivityPanel } from "./activity-panel";
 import { InkIllustration } from "./ink-illustration";
 
 export async function Activity() {
-  const login = process.env.GITHUB_USERNAME || site.githubUsername;
+  const login = site.githubUsername;
   const live = await getContributions(login).catch(() => null);
   const saved = login.toLowerCase() === snapshot.login.toLowerCase() ? snapshot : null;
   const data = live ?? saved;
@@ -21,13 +20,7 @@ export async function Activity() {
         <InkIllustration motif="stamp" />
       </div>
       <div className="activity-panel">
-        <div className="activity-ledger-head">
-          {data ? <p><strong>{data.total.toLocaleString("en-US")}</strong> <span>contributions in the past year</span></p>
-            : <p>Contribution data is temporarily unavailable.</p>}
-          <a className="student-text-link" href={`https://github.com/${encodeURIComponent(login)}`}>@{login} <ArrowUpRight size={16} aria-hidden /></a>
-        </div>
-        {data && <ActivityGrid weeks={data.weeks} total={data.total} />}
-        {!live && saved && <p className="activity-snapshot mono">Public GitHub snapshot · {through}</p>}
+        <ActivityPanel login={login} initial={data} snapshotThrough={live ? undefined : through} />
       </div>
     </div>
   </section>;

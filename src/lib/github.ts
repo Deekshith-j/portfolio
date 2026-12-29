@@ -16,7 +16,8 @@ async function graphQLCalendar(login: string, token: string): Promise<Calendar> 
       }`,
       variables: { login },
     }),
-    signal: AbortSignal.timeout(4500),
+    cache: "no-store",
+    signal: AbortSignal.timeout(10000),
   });
   if (!response.ok) throw new Error("GitHub GraphQL request failed");
   const payload = await response.json() as { data?: { user?: { contributionsCollection?: { contributionCalendar?: { weeks: { contributionDays: GraphQLDay[] }[] } } } } };
@@ -34,10 +35,12 @@ export const getContributions = unstable_cache(async (login: string): Promise<Ca
     if (calendar) return calendar;
   }
 
-  const response = await fetch(`https://github.com/users/${encodeURIComponent(login)}/contributions`, {
+  const bucket = Math.floor(Date.now() / 300000);
+  const response = await fetch(`https://github.com/users/${encodeURIComponent(login)}/contributions?refresh=${bucket}`, {
     headers: { "Accept-Language": "en-US" },
-    signal: AbortSignal.timeout(4500),
+    cache: "no-store",
+    signal: AbortSignal.timeout(10000),
   });
   if (!response.ok) throw new Error("GitHub public calendar request failed");
   return parsePublicCalendar(await response.text());
-}, ["github-contribution-calendar-v2"], { revalidate: 3600 });
+}, ["github-contribution-calendar-v3"], { revalidate: 300 });
