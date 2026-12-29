@@ -21,5 +21,15 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}><body><Shell>{children}</Shell></body></html>;
+  return (
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());` }} />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N9NPSW9M" />
+      </head>
+      <body><Shell>{children}</Shell></body>
+    </html>
+  );
 }
